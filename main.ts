@@ -1,7 +1,9 @@
+// Balanced-brackets checker: one byte pass, true/false per line.
 import fs from "node:fs";
 
 const name = fs.readdirSync("/input")[0];
 const buf = fs.readFileSync("/input/" + name);
+// Fixed-size stack of openers; depth is tracked separately below.
 const stack = new Uint8Array(40000);
 const answers: string[] = [];
 let depth = 0;
